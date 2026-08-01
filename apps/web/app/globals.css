@@ -2,8 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Design tokens shared with dana-edu.pp.ua.
+ *
+ * These values are copied deliberately from the API Bazaar's stylesheet rather than
+ * approximated: the two platforms are presented as one body of work, and "nearly the
+ * same blue" reads as a mistake rather than a family resemblance. Tailwind's colour
+ * scale in tailwind.config.ts points at these variables, so light mode needs no
+ * dark: variants anywhere in the components.
+ */
+/*
+ * Each token is declared twice: once as a hex value for plain CSS, and once as bare
+ * RGB channels. Tailwind needs the channel form to build `rgb(… / <alpha-value>)`, so
+ * that opacity modifiers like `bg-brand/20` actually work — given a bare `var(--accent)`
+ * Tailwind emits an invalid colour and the opacity is silently dropped.
+ */
 :root {
+  --bg: #0d1117;
+  --bg-rgb: 13 17 23;
+  --panel: #151b24;
+  --panel-rgb: 21 27 36;
+  --panel-2: #1b222d;
+  --panel-2-rgb: 27 34 45;
+  --line: #232c39;
+  --line-rgb: 35 44 57;
+  --text: #e8eef6;
+  --text-rgb: 232 238 246;
+  --muted: #93a3b8;
+  --muted-rgb: 147 163 184;
+  --accent: #4da3ff;
+  --accent-rgb: 77 163 255;
+  --accent-dim: #1f4b7a;
+  --accent-dim-rgb: 31 75 122;
   color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --bg-rgb: 255 255 255;
+    --panel: #f6f8fb;
+    --panel-rgb: 246 248 251;
+    --panel-2: #eef2f7;
+    --panel-2-rgb: 238 242 247;
+    --line: #dde4ee;
+    --line-rgb: 221 228 238;
+    --text: #10141a;
+    --text-rgb: 16 20 26;
+    --muted: #55637a;
+    --muted-rgb: 85 99 122;
+    --accent: #0b62c4;
+    --accent-rgb: 11 98 196;
+    --accent-dim: #cfe2fa;
+    --accent-dim-rgb: 207 226 250;
+    color-scheme: light;
+  }
 }
 
 html,
@@ -13,21 +66,26 @@ body {
 
 body {
   @apply bg-surface text-ink antialiased;
+  font: 16px/1.65 theme("fontFamily.sans");
 }
 
 /* Visible focus for every interactive element. Never remove this outline. */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  @apply outline-none ring-2 ring-sky-400 ring-offset-2 ring-offset-surface;
+  @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-surface;
 }
 
 /* Skip link: visible only once focused. */
 .skip-link {
-  @apply absolute left-2 top-2 z-50 -translate-y-20 rounded bg-sky-600 px-4 py-2 text-white transition-transform focus:translate-y-0;
+  @apply absolute left-2 top-2 z-50 -translate-y-20 rounded bg-brand px-4 py-2 text-white transition-transform focus:translate-y-0;
 }
 
 @layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-wrap px-5;
+  }
+
   .panel {
-    @apply rounded-lg border border-surface-border bg-surface-raised;
+    @apply rounded-[10px] border border-surface-border bg-surface-raised;
   }
 
   .panel-heading {
@@ -39,19 +97,24 @@ body {
   }
 
   .field {
-    @apply w-full rounded border border-surface-border bg-surface px-3 py-2 text-sm text-ink;
+    @apply w-full rounded-lg border border-surface-border bg-surface px-3 py-2 text-sm text-ink;
   }
 
   .btn {
-    @apply rounded border border-surface-border bg-surface-raised px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface-border disabled:cursor-not-allowed disabled:opacity-50;
+    @apply rounded-lg border border-surface-border bg-surface-raised px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply rounded bg-sky-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply rounded-lg border border-brand bg-brand px-4 py-2 text-sm font-semibold text-white transition-[filter] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .badge {
     @apply inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-medium;
+  }
+
+  /* Matches the .pill convention on dana-edu.pp.ua. */
+  .pill {
+    @apply inline-block whitespace-nowrap rounded-full border border-surface-border px-2.5 py-0.5 text-[0.74rem] font-semibold uppercase tracking-wide text-ink-muted;
   }
 
   .prose-doc {
@@ -71,7 +134,20 @@ body {
   }
 
   .prose-doc a {
-    @apply text-sky-400 underline;
+    @apply text-brand underline;
+  }
+
+  .prose-doc table {
+    @apply w-full border-collapse overflow-hidden rounded-[10px] border border-surface-border text-sm;
+  }
+
+  .prose-doc th,
+  .prose-doc td {
+    @apply border-b border-surface-border px-3.5 py-2.5 text-left align-top;
+  }
+
+  .prose-doc th {
+    @apply text-xs uppercase tracking-wide text-ink-muted;
   }
 }
 
@@ -96,7 +172,7 @@ html[data-reduced-motion="true"] *::after {
 }
 
 /* Imagery attribution must stay visible: OpenStreetMap and Cesium Ion both
-   require it. We only restyle it to fit the dark UI. */
+   require it. We only restyle it to fit the surrounding UI. */
 .cesium-widget-credits,
 .cesium-credit-textContainer {
   @apply text-[10px] text-ink-muted;
@@ -106,6 +182,8 @@ html[data-reduced-motion="true"] *::after {
   @apply text-ink-muted underline;
 }
 
+/* The globe canvas is always dark, whatever the page theme: a white map behind
+   dark event markers would destroy their contrast. */
 .cesium-widget canvas {
   outline: none;
 }

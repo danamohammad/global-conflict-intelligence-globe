@@ -65,7 +65,7 @@ export function ConfidenceMeter({ score, breakdown, compact = false }: Props) {
         <div>
           <button
             type="button"
-            className="text-xs text-sky-400 underline"
+            className="text-xs text-brand underline"
             aria-expanded={expanded}
             onClick={() => setExpanded((value) => !value)}
           >

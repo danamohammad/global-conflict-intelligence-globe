@@ -49,7 +49,7 @@ export default function AuditPage() {
                   <td>
                     <Link
                       href={`/events/${row.event_id}`}
-                      className="font-mono text-xs text-sky-400 underline"
+                      className="font-mono text-xs text-brand underline"
                     >
                       {row.event_id.slice(0, 8)}…
                     </Link>

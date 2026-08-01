@@ -89,7 +89,7 @@ export default function EventEditorPage() {
       </header>
 
       {message && (
-        <p role="status" className="rounded border border-sky-500/50 bg-sky-500/10 p-3 text-sm text-sky-200">
+        <p role="status" className="rounded border border-brand/50 bg-brand/10 p-3 text-sm text-brand">
           {message}
         </p>
       )}
@@ -135,7 +135,7 @@ export default function EventEditorPage() {
                   href={report.url}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="text-xs text-sky-400 underline"
+                  className="text-xs text-brand underline"
                 >
                   {report.url}
                 </a>

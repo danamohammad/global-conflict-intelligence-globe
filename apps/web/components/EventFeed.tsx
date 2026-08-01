@@ -53,7 +53,7 @@ export function EventFeed() {
               }}
               className={`rounded border px-3 py-1.5 text-xs transition-colors ${
                 view.id === item.id
-                  ? "border-sky-500 bg-sky-500/20 text-ink"
+                  ? "border-brand bg-brand/20 text-ink"
                   : "border-surface-border text-ink-muted hover:text-ink"
               }`}
             >

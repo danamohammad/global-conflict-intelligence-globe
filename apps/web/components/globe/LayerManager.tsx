@@ -46,7 +46,7 @@ export function LayerManager() {
                 onClick={() => store.setSceneMode(mode)}
                 className={`flex-1 rounded border px-2 py-1.5 text-xs ${
                   store.sceneMode === mode
-                    ? "border-sky-500 bg-sky-500/20 text-ink"
+                    ? "border-brand bg-brand/20 text-ink"
                     : "border-surface-border text-ink-muted hover:text-ink"
                 }`}
               >

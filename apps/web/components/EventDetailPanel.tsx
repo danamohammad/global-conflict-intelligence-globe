@@ -113,7 +113,7 @@ export function EventDetailPanel({
                 aria-current={tab === name ? "true" : undefined}
                 className={`whitespace-nowrap border-b-2 px-3 py-2 text-xs transition-colors ${
                   tab === name
-                    ? "border-sky-500 text-ink"
+                    ? "border-brand text-ink"
                     : "border-transparent text-ink-muted hover:text-ink"
                 }`}
               >
@@ -232,7 +232,7 @@ function SourcesTab({ eventId }: { eventId: string }) {
                 href={node.url}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="text-xs text-sky-400 underline"
+                className="text-xs text-brand underline"
               >
                 Open original source ↗
               </a>

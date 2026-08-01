@@ -36,7 +36,7 @@ export default function TimelinePage() {
             onClick={() => setInterval(value)}
             className={`rounded border px-3 py-1.5 text-xs ${
               interval === value
-                ? "border-sky-500 bg-sky-500/20 text-ink"
+                ? "border-brand bg-brand/20 text-ink"
                 : "border-surface-border text-ink-muted hover:text-ink"
             }`}
           >
@@ -79,7 +79,7 @@ export default function TimelinePage() {
                   <td className="py-1.5 font-mono">{bucket.count}</td>
                   <td className="py-1.5">
                     <div
-                      className="h-2 rounded bg-sky-500"
+                      className="h-2 rounded bg-brand"
                       style={{ width: `${(bucket.count / maximum) * 100}%`, minWidth: "2px" }}
                       aria-hidden="true"
                     />

@@ -66,7 +66,7 @@ export default function LoginPage() {
       )}
 
       {needsSetup && (
-        <p className="mt-3 rounded border border-sky-500/50 bg-sky-500/10 p-3 text-xs text-sky-200">
+        <p className="mt-3 rounded border border-brand/50 bg-brand/10 p-3 text-xs text-brand">
           No administrator exists yet. This platform ships with no default account and no default
           password, so the first one is created here. This form works exactly once.
         </p>

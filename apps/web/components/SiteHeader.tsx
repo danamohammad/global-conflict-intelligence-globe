@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { LOCALES, useLocale, type LocaleCode } from "@/lib/i18n";
+import { HUB_URL, OPERATOR, SIBLING_PLATFORMS } from "@/lib/platforms";
 
 const NAV_ITEMS = [
   { href: "/globe", key: "nav.globe" },
@@ -24,16 +25,40 @@ export function SiteHeader() {
 
   return (
     <header className="border-b border-surface-border bg-surface-raised">
-      <div className="mx-auto flex max-w-[1800px] items-center gap-4 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 font-semibold">
-          <span aria-hidden="true" className="text-lg">
-            ◍
-          </span>
-          <span className="hidden sm:inline">{t("app.title")}</span>
-          <span className="sm:hidden">GCIG</span>
-        </Link>
+      <div className="wrap flex items-center gap-4 py-3">
+        {/* The operator's name links to the hub, matching dana-edu.pp.ua's own header,
+            so the two properties read as one place rather than two websites. */}
+        <a
+          href={HUB_URL}
+          className="text-[1.05rem] font-bold tracking-tight text-ink hover:no-underline"
+        >
+          {OPERATOR.shortName}
+        </a>
 
-        <nav aria-label="Primary" className="hidden flex-1 lg:block">
+        <nav aria-label="Platforms" className="hidden sm:block">
+          <ul className="flex gap-0.5 rounded-lg border border-surface-border bg-surface p-[3px] text-sm">
+            {SIBLING_PLATFORMS.map((platform) => {
+              const current = platform.key === "intel";
+              return (
+                <li key={platform.key}>
+                  <a
+                    href={platform.href}
+                    aria-current={current ? "page" : undefined}
+                    className={`block whitespace-nowrap rounded-md px-3 py-1 transition-colors ${
+                      current
+                        ? "bg-surface-sunken text-ink shadow-[inset_0_0_0_1px_var(--line)]"
+                        : "text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    {platform.shortName}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <nav aria-label="Primary" className="ms-auto hidden xl:block">
           <ul className="flex flex-wrap items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -42,7 +67,7 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`rounded px-3 py-1.5 text-sm transition-colors ${
+                    className={`rounded px-2.5 py-1.5 text-sm transition-colors ${
                       active
                         ? "bg-surface-border text-ink"
                         : "text-ink-muted hover:bg-surface-border hover:text-ink"
@@ -56,7 +81,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="ms-auto flex items-center gap-2 lg:ms-0">
+        <div className="ms-auto flex items-center gap-2 xl:ms-0">
           <label className="sr-only" htmlFor="locale-select">
             {t("common.language")}
           </label>
@@ -75,7 +100,7 @@ export function SiteHeader() {
 
           <button
             type="button"
-            className="btn px-2 py-1 lg:hidden"
+            className="btn px-2 py-1 xl:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             onClick={() => setMobileOpen((open) => !open)}
@@ -87,8 +112,12 @@ export function SiteHeader() {
       </div>
 
       {mobileOpen && (
-        <nav id="mobile-nav" aria-label="Primary (mobile)" className="border-t border-surface-border lg:hidden">
-          <ul className="grid grid-cols-2 gap-1 p-2">
+        <nav
+          id="mobile-nav"
+          aria-label="Primary (mobile)"
+          className="border-t border-surface-border xl:hidden"
+        >
+          <ul className="wrap grid grid-cols-2 gap-1 py-2">
             {NAV_ITEMS.concat([{ href: "/about", key: "nav.about" }]).map((item) => (
               <li key={item.href}>
                 <Link
@@ -100,12 +129,20 @@ export function SiteHeader() {
                 </Link>
               </li>
             ))}
+            <li className="col-span-2 mt-1 border-t border-surface-border pt-2">
+              <a
+                href={SIBLING_PLATFORMS[0].href}
+                className="block rounded px-3 py-2 text-sm text-ink-muted hover:bg-surface-border hover:text-ink"
+              >
+                {SIBLING_PLATFORMS[0].name} ↗
+              </a>
+            </li>
           </ul>
         </nav>
       )}
 
       {/* Shown on every page, not buried in an about section. */}
-      <p className="border-t border-surface-border bg-surface px-4 py-1.5 text-center text-xs text-ink-muted">
+      <p className="border-t border-surface-border bg-surface py-1.5 text-center text-xs text-ink-muted">
         {t("notice.reportedNotConfirmed")}{" "}
         <Link href="/methodology" className="underline hover:text-ink">
           {t("nav.methodology")}

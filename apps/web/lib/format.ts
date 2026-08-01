@@ -35,7 +35,7 @@ export const STATUS_CLASSES: Record<EventStatus, string> = {
   DRAFT: "bg-slate-700/40 text-slate-300 border-slate-600",
   UNCONFIRMED: "bg-slate-600/30 text-slate-200 border-slate-500",
   DEVELOPING: "bg-amber-500/20 text-amber-200 border-amber-500/60",
-  PROBABLE: "bg-sky-500/20 text-sky-200 border-sky-500/60",
+  PROBABLE: "bg-brand/20 text-brand border-brand/60",
   CONFIRMED: "bg-emerald-500/20 text-emerald-200 border-emerald-500/60",
   DISPUTED: "bg-orange-500/20 text-orange-200 border-orange-500/60",
   RETRACTED: "bg-red-500/20 text-red-200 border-red-500/60",
@@ -131,7 +131,7 @@ export function confidenceBand(score: number): string {
 
 export function confidenceBarClass(score: number): string {
   if (score >= 80) return "bg-emerald-500";
-  if (score >= 60) return "bg-sky-500";
+  if (score >= 60) return "bg-brand";
   if (score >= 40) return "bg-amber-500";
   return "bg-slate-500";
 }

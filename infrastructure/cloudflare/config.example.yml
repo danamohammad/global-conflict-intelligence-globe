@@ -1,56 +1,74 @@
-# Cloudflare Tunnel configuration - EXAMPLE ONLY.
+# Cloudflare Tunnel configuration for the Conflict Intelligence Globe.
 #
-# Copy to config.yml (git-ignored) and fill in your own tunnel UUID and
-# hostnames. This publishes the laptop's HTTP services without opening a single
-# inbound router port.
+# IMPORTANT: this is a SECOND, INDEPENDENT tunnel.
 #
-# Two ways to authenticate, in order of preference:
+# The API Bazaar already runs a tunnel (its own config lives in that repository) which
+# carries api.dana-edu.pp.ua and takes real payments. Do not add these hostnames to it:
 #
-#   1. Token-scoped tunnel (recommended for the compose `tunnel` profile).
-#      Create the tunnel in the Cloudflare Zero Trust dashboard, copy the
-#      connector token into CLOUDFLARE_TUNNEL_TOKEN in .env, and run:
+#   * Applying an ingress change means restarting cloudflared, and that restart drops
+#     live paid calls in flight.
+#   * A single tunnel is a single failure domain. A problem with the globe — a hung
+#     WebGL asset request, a crashed container, a bad deploy — should not be able to
+#     affect a payment endpoint.
+#
+# Two tunnels cost nothing extra and keep those blast radii separate.
+#
+# Copy to config.yml (git-ignored) and fill in your own tunnel UUID.
+#
+# Authentication, in order of preference:
+#
+#   1. Token-scoped tunnel (recommended, and what the compose `tunnel` profile uses).
+#      Create the tunnel in the Cloudflare Zero Trust dashboard, put the connector token
+#      in CLOUDFLARE_TUNNEL_TOKEN in .env, and run:
 #          docker compose --profile tunnel up -d
-#      With a token the routes are configured in the dashboard and this file
-#      is not needed at all.
+#      With a token, routes are configured in the dashboard and this file is not needed.
 #
 #   2. Interactive `cloudflared` login, using this file:
 #          cloudflared tunnel login
-#          cloudflared tunnel create gcig
-#          cloudflared tunnel route dns gcig intel.example.org
-#          cloudflared tunnel --config config.yml run gcig
+#          cloudflared tunnel create gcig-intel
+#          cloudflared tunnel route dns gcig-intel intel.dana-edu.pp.ua
+#          cloudflared tunnel route dns gcig-intel api.intel.dana-edu.pp.ua
+#          cloudflared tunnel --config config.yml run gcig-intel
 #
-# NEVER put a Cloudflare Global API Key anywhere. It is account-wide and
-# cannot be scoped. Use a tunnel token or an interactive login.
+# NEVER put a Cloudflare Global API Key anywhere. It is account-wide and cannot be
+# scoped. Use a tunnel token or an interactive login.
 
 tunnel: REPLACE_WITH_YOUR_TUNNEL_UUID
-credentials-file: /etc/cloudflared/REPLACE_WITH_YOUR_TUNNEL_UUID.json
-
-# Only HTTP services are published. PostgreSQL and Redis are deliberately
-# absent: they stay on the private compose network and are never exposed.
-ingress:
-  # Public globe.
-  - hostname: intel.example.org
-    service: http://web:3000
-
-  # Public API. Rate limiting is enforced by the API itself; add a Cloudflare
-  # rate-limiting rule in front of it as a second layer.
-  - hostname: api.intel.example.org
-    service: http://api:8000
-
-  # Admin dashboard. Put a Cloudflare Access policy in front of this hostname
-  # so authentication happens at Cloudflare's edge as well as in the app.
-  - hostname: admin.intel.example.org
-    service: http://admin:3000
-
-  # Status page (served by the public web app).
-  - hostname: status.intel.example.org
-    service: http://web:3000
-    originRequest:
-      httpHostHeader: status.intel.example.org
-
-  # Required: everything not matched above is refused.
-  - service: http_status:404
+credentials-file: C:\Users\Hisha\.cloudflared\REPLACE_WITH_YOUR_TUNNEL_UUID.json
 
 originRequest:
-  connectTimeout: 30s
-  noHappyEyeballs: true
+  connectTimeout: 10s
+  noTLSVerify: false
+
+# Only HTTP services are published. PostgreSQL and Redis are deliberately absent: they
+# have no host port mapping at all and are reachable only on the internal compose
+# network. Do not add them here.
+ingress:
+  # The public globe.
+  - hostname: intel.dana-edu.pp.ua
+    service: http://127.0.0.1:3000
+    originRequest:
+      connectTimeout: 10s
+
+  # The public read-only API. Rate limiting is enforced by the API itself; add a
+  # Cloudflare rate-limiting rule in front of it as a second, earlier layer.
+  - hostname: api.intel.dana-edu.pp.ua
+    service: http://127.0.0.1:8100
+    originRequest:
+      connectTimeout: 10s
+      # The live feed holds a WebSocket open; without a keepalive longer than the
+      # idle timeout, the tunnel closes it and clients reconnect in a loop.
+      tcpKeepAlive: 30s
+
+  # The admin dashboard. Publish this ONLY behind Cloudflare Access — it can publish,
+  # retract and correct events. The Access policy is configured in the Cloudflare
+  # dashboard, not here; this entry only routes traffic once Access has allowed it.
+  #
+  # Leave commented out until that policy exists. A review console exposed to the
+  # internet with only its own password in front of it is a worse position than one
+  # that is simply not reachable.
+  # - hostname: admin.intel.dana-edu.pp.ua
+  #   service: http://127.0.0.1:3001
+
+  # Everything else is refused rather than forwarded.
+  - service: http_status:404

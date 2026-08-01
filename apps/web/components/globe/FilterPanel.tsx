@@ -67,7 +67,7 @@ export function FilterPanel() {
               onClick={() => store.setTimePreset(preset.id as TimePreset)}
               className={`rounded border px-2 py-1.5 text-xs transition-colors ${
                 store.timePreset === preset.id
-                  ? "border-sky-500 bg-sky-500/20 text-ink"
+                  ? "border-brand bg-brand/20 text-ink"
                   : "border-surface-border text-ink-muted hover:text-ink"
               }`}
             >

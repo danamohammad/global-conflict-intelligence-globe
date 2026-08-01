@@ -2,21 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Same tokens as the public globe and dana-edu.pp.ua. The admin dashboard is an
+ * internal tool, but a reviewer moving between it and the public site should not have
+ * to re-orient — the two are the same product seen from different sides.
+ */
 :root {
+  --bg: #0d1117;
+  --bg-rgb: 13 17 23;
+  --panel: #151b24;
+  --panel-rgb: 21 27 36;
+  --panel-2: #1b222d;
+  --panel-2-rgb: 27 34 45;
+  --line: #232c39;
+  --line-rgb: 35 44 57;
+  --text: #e8eef6;
+  --text-rgb: 232 238 246;
+  --muted: #93a3b8;
+  --muted-rgb: 147 163 184;
+  --accent: #4da3ff;
+  --accent-rgb: 77 163 255;
   color-scheme: dark;
 }
+
+/* The review console stays dark in both OS themes on purpose: reviewers work in it for
+   long stretches beside a dark globe, and a light dashboard next to a dark map is a
+   worse experience than a consistently dark one. */
 
 body {
   @apply bg-surface text-ink antialiased;
 }
 
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  @apply outline-none ring-2 ring-sky-400 ring-offset-2 ring-offset-surface;
+  @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-surface;
 }
 
 @layer components {
   .panel {
-    @apply rounded-lg border border-surface-border bg-surface-raised;
+    @apply rounded-[10px] border border-surface-border bg-surface-raised;
   }
 
   .panel-heading {
@@ -28,19 +51,19 @@ body {
   }
 
   .field {
-    @apply w-full rounded border border-surface-border bg-surface px-3 py-2 text-sm text-ink;
+    @apply w-full rounded-lg border border-surface-border bg-surface px-3 py-2 text-sm text-ink;
   }
 
   .btn {
-    @apply rounded border border-surface-border bg-surface-raised px-3 py-2 text-sm font-medium transition-colors hover:bg-surface-border disabled:cursor-not-allowed disabled:opacity-50;
+    @apply rounded-lg border border-surface-border bg-surface-raised px-3 py-2 text-sm font-semibold transition-colors hover:border-brand disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply rounded bg-sky-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply rounded-lg border border-brand bg-brand px-3 py-2 text-sm font-semibold text-white transition-[filter] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-danger {
-    @apply rounded border border-red-500/60 bg-red-500/20 px-3 py-2 text-sm font-medium text-red-200 transition-colors hover:bg-red-500/30 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply rounded-lg border border-red-500/60 bg-red-500/20 px-3 py-2 text-sm font-semibold text-red-200 transition-colors hover:bg-red-500/30 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .badge {

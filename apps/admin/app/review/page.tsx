@@ -48,7 +48,7 @@ export default function ReviewQueuePage() {
       </p>
 
       {message && (
-        <p role="status" className="rounded border border-sky-500/50 bg-sky-500/10 p-3 text-sm text-sky-200">
+        <p role="status" className="rounded border border-brand/50 bg-brand/10 p-3 text-sm text-brand">
           {message}
         </p>
       )}
@@ -96,7 +96,7 @@ export default function ReviewQueuePage() {
 
               {explanation.length > 0 && (
                 <details className="mb-3">
-                  <summary className="cursor-pointer text-xs text-sky-400">
+                  <summary className="cursor-pointer text-xs text-brand">
                     Why this score
                   </summary>
                   <ul className="mt-1 space-y-0.5 text-xs text-ink-muted">

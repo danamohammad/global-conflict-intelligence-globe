@@ -88,7 +88,7 @@ function Stat({
   highlight?: boolean;
 }) {
   return (
-    <div className={`panel p-3 ${highlight ? "border-sky-500/60" : ""}`}>
+    <div className={`panel p-3 ${highlight ? "border-brand/60" : ""}`}>
       <dt className="text-xs uppercase tracking-wide text-ink-muted">{label}</dt>
       <dd className="mt-1 font-mono text-2xl">{value}</dd>
     </div>
