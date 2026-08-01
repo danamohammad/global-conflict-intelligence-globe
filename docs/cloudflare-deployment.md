@@ -14,7 +14,7 @@ payments. **Do not add the globe's hostnames to it.**
 
 | | Existing tunnel | This tunnel |
 | --- | --- | --- |
-| Carries | `api.dana-edu.pp.ua` | `intel.dana-edu.pp.ua`, `api.intel.dana-edu.pp.ua` |
+| Carries | `api.dana-edu.pp.ua` | `intel.dana-edu.pp.ua`, `intel-api.dana-edu.pp.ua` |
 | Config lives in | the API Bazaar repository | this repository |
 | Restarting it | drops live paid calls | drops nothing that takes money |
 
@@ -31,9 +31,29 @@ Tunnels are free. Use two.
 
 ```text
 intel.dana-edu.pp.ua          → web    (public globe)
-api.intel.dana-edu.pp.ua      → api    (public read-only API)
-admin.intel.dana-edu.pp.ua    → admin  (only behind Cloudflare Access)
+intel-api.dana-edu.pp.ua      → api    (public read-only API)
+intel-admin.dana-edu.pp.ua    → admin  (only behind Cloudflare Access)
 ```
+
+### Why `intel-api` and not `api.intel`
+
+Cloudflare's free Universal SSL certificate covers exactly two names:
+
+```text
+dana-edu.pp.ua
+*.dana-edu.pp.ua
+```
+
+A wildcard matches **one** label. So `intel.dana-edu.pp.ua` is covered, but
+`api.intel.dana-edu.pp.ua` is two levels deep and has no certificate at all — it fails
+the TLS handshake before any request is made, with `alert number 40`. DNS resolves
+perfectly, which makes it look like an application fault; it is not.
+
+Multi-level wildcards require paid Advanced Certificate Manager. Keeping every hostname
+to a single label avoids the cost entirely, which is why these are `intel-api` and
+`intel-admin` rather than `api.intel` and `admin.intel`.
+
+If you ever add another hostname here, keep it single-label for the same reason.
 
 The overview page for the platform stays on the hub at `dana-edu.pp.ua/intel`, served by
 Cloudflare Pages. That is deliberate: it keeps describing the platform, its methodology
@@ -63,7 +83,7 @@ A Cloudflare Global API Key is account-wide and cannot be scoped. Use one of:
    | Hostname | Service |
    | --- | --- |
    | `intel.dana-edu.pp.ua` | `http://web:3000` |
-   | `api.intel.dana-edu.pp.ua` | `http://api:8000` |
+   | `intel-api.dana-edu.pp.ua` | `http://api:8000` |
 
    Note the API's **internal** port is 8000 even though it is published on the host as
    `8100` — the tunnel reaches it over the compose network, not through the host
@@ -83,7 +103,7 @@ DNS records are created for you when you add the hostnames.
 cloudflared tunnel login
 cloudflared tunnel create gcig-intel
 cloudflared tunnel route dns gcig-intel intel.dana-edu.pp.ua
-cloudflared tunnel route dns gcig-intel api.intel.dana-edu.pp.ua
+cloudflared tunnel route dns gcig-intel intel-api.dana-edu.pp.ua
 
 cp infrastructure/cloudflare/config.example.yml infrastructure/cloudflare/config.yml
 # edit: set the tunnel UUID and the credentials path
@@ -100,9 +120,9 @@ docker-ignored. Only the example file is committed.
 is **not** enough — the containers must be rebuilt.
 
 ```env
-NEXT_PUBLIC_API_BASE_URL=https://api.intel.dana-edu.pp.ua
-NEXT_PUBLIC_WS_URL=wss://api.intel.dana-edu.pp.ua/api/v1/live
-CORS_ORIGINS=https://intel.dana-edu.pp.ua,https://admin.intel.dana-edu.pp.ua
+NEXT_PUBLIC_API_BASE_URL=https://intel-api.dana-edu.pp.ua
+NEXT_PUBLIC_WS_URL=wss://intel-api.dana-edu.pp.ua/api/v1/live
+CORS_ORIGINS=https://intel.dana-edu.pp.ua,https://intel-admin.dana-edu.pp.ua
 APP_ENV=production
 ```
 
@@ -115,7 +135,7 @@ Note `wss://`, not `ws://`, once TLS terminates at Cloudflare.
 
 ## Protect the admin hostname
 
-Put Cloudflare Access in front of `admin.intel.dana-edu.pp.ua`:
+Put Cloudflare Access in front of `intel-admin.dana-edu.pp.ua`:
 
 1. Zero Trust → **Access → Applications → Add an application → Self-hosted**.
 2. Set the domain to the admin hostname.
@@ -136,8 +156,8 @@ tunnel and must not be added to it.
 The API rate-limits per client address, but doing it again at Cloudflare stops abusive
 traffic before it reaches the laptop:
 
-- `api.intel.dana-edu.pp.ua/api/v1/*` — 300 requests / minute per IP
-- `api.intel.dana-edu.pp.ua/api/v1/admin/login` — 10 requests / 5 minutes per IP
+- `intel-api.dana-edu.pp.ua/api/v1/*` — 300 requests / minute per IP
+- `intel-api.dana-edu.pp.ua/api/v1/admin/login` — 10 requests / 5 minutes per IP
 
 ## Flip the status on the hub
 
@@ -169,8 +189,8 @@ To fall back deliberately, `docker compose stop cloudflared`.
 ## Verifying
 
 ```bash
-curl -fsS https://api.intel.dana-edu.pp.ua/api/v1/system/health
-curl -fsS https://api.intel.dana-edu.pp.ua/api/v1/system/readiness
+curl -fsS https://intel-api.dana-edu.pp.ua/api/v1/system/health
+curl -fsS https://intel-api.dana-edu.pp.ua/api/v1/system/readiness
 ```
 
 Then confirm, in a browser:
@@ -178,6 +198,6 @@ Then confirm, in a browser:
 1. `intel.dana-edu.pp.ua` renders the globe and the header links back to
    `dana-edu.pp.ua`.
 2. `dana-edu.pp.ua/intel` links forward to the globe.
-3. `admin.intel.dana-edu.pp.ua` prompts for Cloudflare Access **before** showing the
+3. `intel-admin.dana-edu.pp.ua` prompts for Cloudflare Access **before** showing the
    sign-in page.
 4. `api.dana-edu.pp.ua/health` still answers — the payment tunnel was never touched.

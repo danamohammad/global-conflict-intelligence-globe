@@ -27,7 +27,7 @@
 #          cloudflared tunnel login
 #          cloudflared tunnel create gcig-intel
 #          cloudflared tunnel route dns gcig-intel intel.dana-edu.pp.ua
-#          cloudflared tunnel route dns gcig-intel api.intel.dana-edu.pp.ua
+#          cloudflared tunnel route dns gcig-intel intel-api.dana-edu.pp.ua
 #          cloudflared tunnel --config config.yml run gcig-intel
 #
 # NEVER put a Cloudflare Global API Key anywhere. It is account-wide and cannot be
@@ -52,7 +52,7 @@ ingress:
 
   # The public read-only API. Rate limiting is enforced by the API itself; add a
   # Cloudflare rate-limiting rule in front of it as a second, earlier layer.
-  - hostname: api.intel.dana-edu.pp.ua
+  - hostname: intel-api.dana-edu.pp.ua
     service: http://127.0.0.1:8100
     originRequest:
       connectTimeout: 10s
@@ -67,7 +67,7 @@ ingress:
   # Leave commented out until that policy exists. A review console exposed to the
   # internet with only its own password in front of it is a worse position than one
   # that is simply not reachable.
-  # - hostname: admin.intel.dana-edu.pp.ua
+  # - hostname: intel-admin.dana-edu.pp.ua
   #   service: http://127.0.0.1:3001
 
   # Everything else is refused rather than forwarded.
