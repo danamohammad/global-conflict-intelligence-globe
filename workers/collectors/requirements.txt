@@ -6,4 +6,4 @@ geoalchemy2==0.15.2
 pydantic==2.9.2
 pydantic-settings==2.5.2
 apscheduler==3.10.4
-bleach==6.1.0
+bleach==6.4.0
