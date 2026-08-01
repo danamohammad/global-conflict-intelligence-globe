@@ -1,0 +1,40 @@
+{
+  "_comment": "Persian. Navigation and core safety notices only. Missing keys fall back to English and are reported on the About page as incomplete coverage.",
+
+  "nav.globe": "کره زمین",
+  "nav.events": "رویدادها",
+  "nav.timeline": "خط زمانی",
+  "nav.weapons": "سلاح‌ها",
+  "nav.platforms": "سکوها",
+  "nav.sources": "منابع",
+  "nav.corrections": "اصلاحات",
+  "nav.methodology": "روش‌شناسی",
+  "nav.status": "وضعیت",
+  "nav.about": "درباره",
+  "nav.apiDocs": "API",
+
+  "app.title": "کره اطلاعات جهانی مناقشات",
+  "app.tagline": "رویدادهای مناقشه از منابع عمومی، همراه با بیان عدم قطعیت",
+
+  "filters.title": "فیلترها",
+  "filters.timeRange": "بازه زمانی",
+  "filters.domain": "نوع رویداد",
+  "filters.status": "وضعیت",
+  "filters.country": "کشور",
+  "filters.search": "جستجو",
+  "filters.reset": "بازنشانی",
+  "filters.all": "همه",
+
+  "layers.title": "لایه‌ها",
+
+  "event.status": "وضعیت",
+  "event.confidence": "میزان اطمینان",
+  "event.location": "موقعیت",
+  "event.sources": "منابع",
+
+  "notice.reportedNotConfirmed": "گزارش‌شده به معنای تأییدشده نیست. وضعیت و میزان اطمینان هر رویداد را ببینید.",
+  "notice.synthetic": "داده آزمایشی مصنوعی - گزارش واقعی نیست.",
+
+  "common.loading": "در حال بارگذاری",
+  "common.language": "زبان"
+}

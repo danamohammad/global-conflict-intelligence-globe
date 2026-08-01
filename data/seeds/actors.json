@@ -1,0 +1,57 @@
+[
+  {
+    "name": "State armed forces",
+    "actor_type": "state_military",
+    "aliases": ["armed forces", "military", "army", "defence forces", "defense forces"]
+  },
+  {
+    "name": "Air force",
+    "actor_type": "state_military",
+    "aliases": ["air force", "air arm"]
+  },
+  {
+    "name": "Navy",
+    "actor_type": "state_military",
+    "aliases": ["navy", "naval forces"]
+  },
+  {
+    "name": "Air defence command",
+    "actor_type": "state_military",
+    "aliases": ["air defense", "air defence", "air defence command"]
+  },
+  {
+    "name": "Non-state armed group",
+    "actor_type": "non_state_armed_group",
+    "aliases": ["armed group", "militants", "fighters", "militia"]
+  },
+  {
+    "name": "Government spokesperson",
+    "actor_type": "government",
+    "aliases": ["government", "ministry", "spokesperson", "official"]
+  },
+  {
+    "name": "Civil defence / emergency services",
+    "actor_type": "emergency_services",
+    "aliases": ["civil defence", "civil defense", "emergency services", "rescue services", "paramedics"]
+  },
+  {
+    "name": "Civil aviation authority",
+    "actor_type": "civil_authority",
+    "aliases": ["civil aviation authority", "aviation authority", "air traffic control"]
+  },
+  {
+    "name": "Maritime authority",
+    "actor_type": "civil_authority",
+    "aliases": ["maritime authority", "coast guard", "port authority"]
+  },
+  {
+    "name": "International organisation",
+    "actor_type": "international_organisation",
+    "aliases": ["united nations", "un", "red cross", "red crescent", "who", "unhcr"]
+  },
+  {
+    "name": "Unattributed / unknown",
+    "actor_type": "unknown",
+    "aliases": ["unknown", "unattributed", "unidentified"]
+  }
+]

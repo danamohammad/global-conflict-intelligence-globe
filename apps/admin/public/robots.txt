@@ -1,0 +1,5 @@
+# The admin dashboard must never be indexed, even if it is briefly reachable.
+# This is a backstop; the real controls are the X-Robots-Tag header set in
+# next.config.mjs and the Cloudflare Access policy in front of the hostname.
+User-agent: *
+Disallow: /

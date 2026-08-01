@@ -1,0 +1,37 @@
+{
+  "_comment": "Stage 2 relevance classification rules. Deterministic keyword logic runs before (and without) any LLM. 'strong' terms alone make a report RELEVANT; 'weak' terms make it POSSIBLY_RELEVANT; 'exclude' terms downgrade or reject.",
+  "strong": [
+    "airstrike", "air strike", "air raid", "missile strike", "missile attack",
+    "rocket attack", "shelling", "artillery fire", "mortar attack",
+    "drone attack", "drone strike", "loitering munition",
+    "intercepted missile", "shot down drone", "air defense activated",
+    "ground offensive", "border incursion", "armed clashes",
+    "anti-ship", "vessel attacked", "ship seized", "naval engagement",
+    "غارة جوية", "قصف", "طائرة مسيرة", "اشتباكات",
+    "حمله هوایی", "حمله موشکی", "پهپاد",
+    "תקיפה אווירית", "ירי רקטות",
+    "hava saldırısı", "roket saldırısı",
+    "авиаудар", "обстрел", "беспилотник"
+  ],
+  "weak": [
+    "military", "army", "troops", "soldiers", "defense ministry", "defence ministry",
+    "explosion", "blast", "casualties", "wounded", "killed in",
+    "airspace", "notam", "evacuation order", "sirens",
+    "عسكري", "انفجار", "جيش",
+    "نظامی", "انفجار",
+    "צבא", "פיצוץ",
+    "askeri", "patlama",
+    "военный", "взрыв"
+  ],
+  "exclude": [
+    "video game", "movie review", "film premiere", "trailer released",
+    "sports", "football match", "transfer rumour", "box office",
+    "recipe", "celebrity", "horoscope"
+  ],
+  "satire_domains": [
+    "theonion.com",
+    "babylonbee.com",
+    "clickhole.com",
+    "waterfordwhispersnews.com"
+  ]
+}

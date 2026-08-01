@@ -1,0 +1,12 @@
+[
+  {"domain": "airstrike", "description": "Air-delivered munitions strike on a location."},
+  {"domain": "shelling", "description": "Artillery, rocket, or mortar fire."},
+  {"domain": "ground_engagement", "description": "Direct armed engagement between ground forces."},
+  {"domain": "drone_activity", "description": "Reported UAS/loitering munition activity."},
+  {"domain": "naval_incident", "description": "Maritime military or security incident."},
+  {"domain": "cyber_incident", "description": "Reported cyber operation with conflict relevance."},
+  {"domain": "civil_unrest", "description": "Protests, riots, or civil disturbance with security relevance."},
+  {"domain": "diplomatic", "description": "Diplomatic statement, agreement, or negotiation development."},
+  {"domain": "humanitarian", "description": "Humanitarian impact or response reporting."},
+  {"domain": "unclassified", "description": "Event pending domain classification."}
+]

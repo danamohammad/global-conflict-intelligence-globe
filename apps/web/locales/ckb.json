@@ -1,0 +1,40 @@
+{
+  "_comment": "Kurdish Sorani. Navigation and core safety notices only. Missing keys fall back to English and are reported on the About page as incomplete coverage.",
+
+  "nav.globe": "گلۆب",
+  "nav.events": "ڕووداوەکان",
+  "nav.timeline": "هێڵی کات",
+  "nav.weapons": "چەکەکان",
+  "nav.platforms": "پلاتفۆرمەکان",
+  "nav.sources": "سەرچاوەکان",
+  "nav.corrections": "ڕاستکردنەوەکان",
+  "nav.methodology": "میتۆدۆلۆژیا",
+  "nav.status": "دۆخ",
+  "nav.about": "دەربارە",
+  "nav.apiDocs": "API",
+
+  "app.title": "گلۆبی زانیاری ململانێ جیهانی",
+  "app.tagline": "ڕووداوەکانی ململانێ لە سەرچاوە گشتییەکان، لەگەڵ ڕوونکردنەوەی نادڵنیایی",
+
+  "filters.title": "پاڵاوتنەکان",
+  "filters.timeRange": "ماوەی کات",
+  "filters.domain": "جۆری ڕووداو",
+  "filters.status": "دۆخ",
+  "filters.country": "وڵات",
+  "filters.search": "گەڕان",
+  "filters.reset": "ڕێکخستنەوە",
+  "filters.all": "هەموو",
+
+  "layers.title": "چینەکان",
+
+  "event.status": "دۆخ",
+  "event.confidence": "ڕادەی دڵنیایی",
+  "event.location": "شوێن",
+  "event.sources": "سەرچاوەکان",
+
+  "notice.reportedNotConfirmed": "ڕاپۆرتکراو واتای پشتڕاستکراوە نییە. دۆخ و ڕادەی دڵنیایی هەر ڕووداوێک ببینە.",
+  "notice.synthetic": "داتای تاقیکردنەوەی دەستکرد - ڕاپۆرتی ڕاستەقینە نییە.",
+
+  "common.loading": "بارکردن",
+  "common.language": "زمان"
+}

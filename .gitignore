@@ -1,0 +1,67 @@
+# --- Secrets and credentials: never commit any of these ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+!**/*.key.example
+secrets/
+
+# Telegram / social session material (contains a live account credential)
+*.session
+*.session-journal
+sessions/
+
+# Cloudflare tunnel credentials (the example file IS committed)
+infrastructure/cloudflare/config.yml
+infrastructure/cloudflare/*.json
+!infrastructure/cloudflare/config.example.yml
+
+# Database dumps: full event data, keep them off the repo
+backups/
+*.sql
+*.sql.gz
+*.dump
+
+# --- Dependencies and build output ---
+node_modules/
+.next/
+
+# CesiumJS distribution, copied from node_modules by apps/web/scripts/copy-cesium.mjs
+# on every build. Generated output, not source.
+apps/web/public/cesium/
+out/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Local data and state ---
+pgdata/
+data/raw/
+*.sqlite3
+*.local
+
+# --- Test artefacts ---
+coverage/
+playwright-report/
+test-results/
+
+# --- Editors and OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

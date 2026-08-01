@@ -1,0 +1,15 @@
+from app.models.core import (  # noqa: F401
+    Actor,
+    Country,
+    CollectorCheckpoint,
+    Event,
+    EventCorrection,
+    EventSource,
+    EventVersion,
+    EventWeaponAssociation,
+    RawReport,
+    Source,
+    User,
+    WeaponAlias,
+    WeaponSystem,
+)

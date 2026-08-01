@@ -1,0 +1,32 @@
+[
+  {
+    "id": "synthetic-001",
+    "title": "SYNTHETIC test report: reported explosion near Kharkiv industrial district",
+    "body": "SYNTHETIC TEST DATA. This is a fabricated fixture used only to exercise the ingestion and processing pipeline end to end. Local sources reported an explosion near an industrial district in Kharkiv. No real-world claim is being made.",
+    "url": "synthetic://fixture-001",
+    "published_at": "2026-07-31T08:00:00+00:00",
+    "place_hint": "Kharkiv",
+    "domain_hint": "shelling",
+    "weapon_hints": ["artillery"]
+  },
+  {
+    "id": "synthetic-002",
+    "title": "SYNTHETIC test report: witnesses describe blast near Kharkiv factory zone",
+    "body": "SYNTHETIC TEST DATA. Fabricated fixture, not a real report. A second, independently-worded account describing an explosion near a factory zone in Kharkiv, for clustering pipeline testing.",
+    "url": "synthetic://fixture-002",
+    "published_at": "2026-07-31T08:40:00+00:00",
+    "place_hint": "Kharkiv",
+    "domain_hint": "shelling",
+    "weapon_hints": ["artillery"]
+  },
+  {
+    "id": "synthetic-003",
+    "title": "SYNTHETIC test report: drone activity reported over Gaza City",
+    "body": "SYNTHETIC TEST DATA. Fabricated fixture for pipeline testing only. Residents reported loitering munition sounds over Gaza City.",
+    "url": "synthetic://fixture-003",
+    "published_at": "2026-07-31T10:00:00+00:00",
+    "place_hint": "Gaza City",
+    "domain_hint": "drone_activity",
+    "weapon_hints": ["Shahed-136"]
+  }
+]

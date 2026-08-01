@@ -1,0 +1,5 @@
+# The public globe is intended to be indexable.
+# Cesium's asset bundle is large and has no crawl value.
+User-agent: *
+Allow: /
+Disallow: /cesium/

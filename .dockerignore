@@ -1,0 +1,37 @@
+# Keep build contexts small and keep secrets out of images.
+.git
+.github
+
+# Secrets and local state - must never reach an image layer.
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+infrastructure/cloudflare/config.yml
+infrastructure/cloudflare/*.json
+backups/
+
+node_modules
+**/node_modules
+.next
+**/.next
+out
+dist
+build
+
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+.venv
+venv
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+*.log
+coverage
+.turbo
+.DS_Store
+Thumbs.db

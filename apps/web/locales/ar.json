@@ -1,0 +1,43 @@
+{
+  "_comment": "Navigation and core safety notices only. Missing keys fall back to English and are reported on the About page as incomplete coverage.",
+
+  "nav.globe": "الكرة الأرضية",
+  "nav.events": "الأحداث",
+  "nav.timeline": "الجدول الزمني",
+  "nav.weapons": "الأسلحة",
+  "nav.platforms": "المنصات",
+  "nav.sources": "المصادر",
+  "nav.corrections": "التصحيحات",
+  "nav.methodology": "المنهجية",
+  "nav.status": "الحالة",
+  "nav.about": "حول",
+  "nav.apiDocs": "واجهة البرمجة",
+
+  "app.title": "الكرة الأرضية لمعلومات النزاعات العالمية",
+  "app.tagline": "أحداث النزاعات من مصادر عامة، مع بيان درجة عدم اليقين",
+
+  "filters.title": "عوامل التصفية",
+  "filters.timeRange": "النطاق الزمني",
+  "filters.domain": "نوع الحدث",
+  "filters.status": "الحالة",
+  "filters.country": "الدولة",
+  "filters.search": "بحث",
+  "filters.reset": "إعادة ضبط",
+  "filters.all": "الكل",
+
+  "layers.title": "الطبقات",
+  "time.title": "التحكم بالوقت",
+
+  "event.status": "الحالة",
+  "event.confidence": "درجة الثقة",
+  "event.location": "الموقع",
+  "event.accuracy": "دقة الموقع",
+  "event.sources": "المصادر",
+
+  "notice.reportedNotConfirmed": "المُبلَّغ عنه ليس مؤكداً. راجع الحالة ودرجة الثقة لكل حدث.",
+  "notice.synthetic": "بيانات اختبار اصطناعية - ليست تقريراً حقيقياً.",
+  "notice.retracted": "تم سحب هذا التقرير. يبقى ظاهراً للحفاظ على السجل العام للخطأ.",
+
+  "common.loading": "جارٍ التحميل",
+  "common.language": "اللغة"
+}

@@ -1,0 +1,85 @@
+{
+  "_comment": "Deterministic multilingual keyword rules mapping report text to the event taxonomy in data/seeds/event_taxonomy.json. Editable without redeploying. Matching is case-insensitive against Unicode-normalized text. These are matching aids only and carry no factual claim.",
+  "domains": {
+    "airstrike": {
+      "en": ["airstrike", "air strike", "air raid", "bombing raid", "warplane", "fighter jet struck", "aerial bombardment"],
+      "ar": ["غارة جوية", "قصف جوي", "طيران حربي"],
+      "fa": ["حمله هوایی", "بمباران هوایی"],
+      "he": ["תקיפה אווירית"],
+      "tr": ["hava saldırısı", "hava harekatı"],
+      "ru": ["авиаудар", "воздушный удар"]
+    },
+    "shelling": {
+      "en": ["shelling", "artillery", "mortar", "rocket fire", "rocket attack", "multiple launch rocket", "howitzer", "barrage"],
+      "ar": ["قصف مدفعي", "قذائف هاون", "صواريخ", "قصف صاروخي"],
+      "fa": ["گلوله باران", "حمله موشکی", "خمپاره"],
+      "he": ["ירי רקטות", "הפגזה", "ירי מרגמות"],
+      "tr": ["topçu ateşi", "roket saldırısı", "havan"],
+      "ru": ["обстрел", "артиллерийский обстрел", "миномётный обстрел"]
+    },
+    "drone_activity": {
+      "en": ["drone", "uav", "ucav", "loitering munition", "one-way attack drone", "quadcopter", "unmanned aerial"],
+      "ar": ["طائرة مسيرة", "مسيّرة", "طائرة بدون طيار"],
+      "fa": ["پهپاد", "پرنده بدون سرنشین"],
+      "he": ["כטב\"ם", "רחפן"],
+      "tr": ["insansız hava aracı", "iha", "siha", "drone"],
+      "ru": ["беспилотник", "бпла", "дрон"]
+    },
+    "ground_engagement": {
+      "en": ["ground offensive", "ground assault", "clashes", "firefight", "border incursion", "armored", "tank column", "infantry advance", "counteroffensive"],
+      "ar": ["اشتباكات", "هجوم بري", "توغل"],
+      "fa": ["درگیری زمینی", "حمله زمینی"],
+      "he": ["תמרון קרקעי", "חילופי אש"],
+      "tr": ["kara harekatı", "çatışma", "sınır ihlali"],
+      "ru": ["наземное наступление", "бои", "столкновения"]
+    },
+    "naval_incident": {
+      "en": ["vessel", "tanker", "cargo ship", "naval", "anti-ship", "boarding", "seizure of ship", "port strike", "maritime attack", "usv", "sea drone"],
+      "ar": ["سفينة", "ناقلة", "هجوم بحري", "احتجاز سفينة"],
+      "fa": ["کشتی", "نفتکش", "حمله دریایی"],
+      "he": ["ספינה", "מכלית"],
+      "tr": ["gemi", "tanker", "deniz saldırısı"],
+      "ru": ["судно", "танкер", "морская атака"]
+    },
+    "air_defense": {
+      "en": ["air defense", "air defence", "intercepted", "interception", "shot down", "iron dome", "surface-to-air", "sam battery"],
+      "ar": ["الدفاع الجوي", "اعتراض", "إسقاط"],
+      "fa": ["پدافند هوایی", "رهگیری", "سرنگون"],
+      "he": ["הגנה אווירית", "יירוט"],
+      "tr": ["hava savunma", "düşürüldü", "önlendi"],
+      "ru": ["противовоздушная оборона", "перехват", "сбит"]
+    },
+    "cyber_incident": {
+      "en": ["cyberattack", "cyber attack", "ransomware", "data breach", "hacking group claimed", "ddos"],
+      "ar": ["هجوم سيبراني", "اختراق"],
+      "fa": ["حمله سایبری"],
+      "he": ["מתקפת סייבר"],
+      "tr": ["siber saldırı"],
+      "ru": ["кибератака"]
+    },
+    "humanitarian": {
+      "en": ["displaced", "refugees", "aid convoy", "humanitarian corridor", "famine", "hospital damaged", "civilian casualties"],
+      "ar": ["نزوح", "مساعدات إنسانية", "ضحايا مدنيين"],
+      "fa": ["آوارگان", "کمک بشردوستانه"],
+      "he": ["פינוי", "סיוע הומניטרי"],
+      "tr": ["yerinden edilme", "insani yardım"],
+      "ru": ["беженцы", "гуманитарная помощь"]
+    },
+    "diplomatic": {
+      "en": ["ceasefire", "truce", "peace talks", "summit", "sanctions", "ultimatum", "official statement", "condemned"],
+      "ar": ["وقف إطلاق النار", "هدنة", "مفاوضات"],
+      "fa": ["آتش بس", "مذاکرات"],
+      "he": ["הפסקת אש", "משא ומתן"],
+      "tr": ["ateşkes", "müzakere", "yaptırım"],
+      "ru": ["перемирие", "переговоры", "санкции"]
+    },
+    "civil_unrest": {
+      "en": ["protest", "riot", "demonstration", "unrest", "crackdown"],
+      "ar": ["احتجاج", "مظاهرة", "اضطرابات"],
+      "fa": ["اعتراض", "تظاهرات"],
+      "he": ["מחאה", "הפגנה"],
+      "tr": ["protesto", "gösteri"],
+      "ru": ["протест", "беспорядки"]
+    }
+  }
+}

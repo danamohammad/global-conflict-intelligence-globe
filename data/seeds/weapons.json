@@ -1,0 +1,42 @@
+[
+  {
+    "name": "T-72 main battle tank",
+    "category": "armor",
+    "origin_iso2": "RU",
+    "aliases": ["T-72", "T72"],
+    "source_citation": "Public reference: widely documented Soviet-designed main battle tank in service since 1973 (open-source military reference literature).",
+    "notes": "Seed record for pipeline testing; not an exhaustive or verified technical dossier."
+  },
+  {
+    "name": "HIMARS (M142)",
+    "category": "artillery",
+    "origin_iso2": "US",
+    "aliases": ["HIMARS", "M142"],
+    "source_citation": "Public reference: US Army High Mobility Artillery Rocket System, publicly documented by manufacturer and DoD releases.",
+    "notes": "Seed record for pipeline testing; not an exhaustive or verified technical dossier."
+  },
+  {
+    "name": "Shahed-136 loitering munition",
+    "category": "uas",
+    "origin_iso2": "IR",
+    "aliases": ["Shahed-136", "Shahed 136", "Geran-2"],
+    "source_citation": "Public reference: widely reported Iranian-designed loitering munition, documented in open-source press and defense reporting.",
+    "notes": "Seed record for pipeline testing; not an exhaustive or verified technical dossier."
+  },
+  {
+    "name": "Iron Dome",
+    "category": "air_defense",
+    "origin_iso2": "IL",
+    "aliases": ["Iron Dome"],
+    "source_citation": "Public reference: Israeli short-range air defense system, publicly documented by manufacturer (Rafael) and open-source reporting.",
+    "notes": "Seed record for pipeline testing; not an exhaustive or verified technical dossier."
+  },
+  {
+    "name": "AK-47 assault rifle",
+    "category": "small_arms",
+    "origin_iso2": "RU",
+    "aliases": ["AK-47", "AK47", "Kalashnikov"],
+    "source_citation": "Public reference: widely documented small arm in production since 1949 (open-source reference literature).",
+    "notes": "Seed record for pipeline testing; not an exhaustive or verified technical dossier."
+  }
+]

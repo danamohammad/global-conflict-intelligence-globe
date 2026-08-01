@@ -1,0 +1,56 @@
+# Cloudflare Tunnel configuration - EXAMPLE ONLY.
+#
+# Copy to config.yml (git-ignored) and fill in your own tunnel UUID and
+# hostnames. This publishes the laptop's HTTP services without opening a single
+# inbound router port.
+#
+# Two ways to authenticate, in order of preference:
+#
+#   1. Token-scoped tunnel (recommended for the compose `tunnel` profile).
+#      Create the tunnel in the Cloudflare Zero Trust dashboard, copy the
+#      connector token into CLOUDFLARE_TUNNEL_TOKEN in .env, and run:
+#          docker compose --profile tunnel up -d
+#      With a token the routes are configured in the dashboard and this file
+#      is not needed at all.
+#
+#   2. Interactive `cloudflared` login, using this file:
+#          cloudflared tunnel login
+#          cloudflared tunnel create gcig
+#          cloudflared tunnel route dns gcig intel.example.org
+#          cloudflared tunnel --config config.yml run gcig
+#
+# NEVER put a Cloudflare Global API Key anywhere. It is account-wide and
+# cannot be scoped. Use a tunnel token or an interactive login.
+
+tunnel: REPLACE_WITH_YOUR_TUNNEL_UUID
+credentials-file: /etc/cloudflared/REPLACE_WITH_YOUR_TUNNEL_UUID.json
+
+# Only HTTP services are published. PostgreSQL and Redis are deliberately
+# absent: they stay on the private compose network and are never exposed.
+ingress:
+  # Public globe.
+  - hostname: intel.example.org
+    service: http://web:3000
+
+  # Public API. Rate limiting is enforced by the API itself; add a Cloudflare
+  # rate-limiting rule in front of it as a second layer.
+  - hostname: api.intel.example.org
+    service: http://api:8000
+
+  # Admin dashboard. Put a Cloudflare Access policy in front of this hostname
+  # so authentication happens at Cloudflare's edge as well as in the app.
+  - hostname: admin.intel.example.org
+    service: http://admin:3000
+
+  # Status page (served by the public web app).
+  - hostname: status.intel.example.org
+    service: http://web:3000
+    originRequest:
+      httpHostHeader: status.intel.example.org
+
+  # Required: everything not matched above is refused.
+  - service: http_status:404
+
+originRequest:
+  connectTimeout: 30s
+  noHappyEyeballs: true

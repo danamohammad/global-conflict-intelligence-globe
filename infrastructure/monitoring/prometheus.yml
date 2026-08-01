@@ -1,0 +1,18 @@
+# Prometheus scrape configuration for the optional `monitoring` profile.
+#   docker compose --profile monitoring up -d
+
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+
+scrape_configs:
+  - job_name: gcig-api
+    metrics_path: /api/v1/system/metrics
+    static_configs:
+      - targets: ["api:8000"]
+        labels:
+          service: api
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

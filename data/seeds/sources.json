@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Reuters World News",
+    "type": "rss",
+    "url": "https://feeds.reuters.com/Reuters/worldNews",
+    "reliability_tier": "tier1",
+    "active": true
+  },
+  {
+    "name": "BBC World News",
+    "type": "rss",
+    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "reliability_tier": "tier1",
+    "active": true
+  },
+  {
+    "name": "Al Jazeera All",
+    "type": "rss",
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "reliability_tier": "tier2",
+    "active": true
+  }
+]
