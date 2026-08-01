@@ -5,7 +5,7 @@
 
 ARG APP_DIR=apps/web
 
-FROM node:20-alpine AS deps
+FROM node:25-alpine AS deps
 ARG APP_DIR
 WORKDIR /build
 
@@ -14,7 +14,7 @@ COPY ${APP_DIR}/package.json ${APP_DIR}/package-lock.json* ./
 RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
 
-FROM node:20-alpine AS builder
+FROM node:25-alpine AS builder
 ARG APP_DIR
 # NEXT_PUBLIC_* values are inlined at build time, so they must be present here.
 ARG NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
@@ -33,7 +33,7 @@ COPY ${APP_DIR}/ ./
 RUN npm run build
 
 
-FROM node:20-alpine AS runtime
+FROM node:25-alpine AS runtime
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
